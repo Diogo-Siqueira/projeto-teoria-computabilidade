@@ -1,0 +1,272 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║ TRABALHO DE TEORIA DA COMPUTAÇÃO — FUNÇÃO FATORIAL                   ║
+║ Programas monolítico, iterativo e recursivo em C                     ║
+║ Análise via Máquina de Traços                                        ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+---- Verificacao empirica: as tres implementacoes concordam? ----
+  n    | Monolitico   | Iterativo    | Recursivo   
+  -----+--------------+--------------+-------------
+  0    | 1            | 1            | 1           
+  1    | 1            | 1            | 1           
+  2    | 2            | 2            | 2           
+  3    | 6            | 6            | 6           
+  4    | 24           | 24           | 24          
+  5    | 120          | 120          | 120         
+  6    | 720          | 720          | 720         
+  7    | 5040         | 5040         | 5040        
+  8    | 40320        | 40320        | 40320       
+  9    | 362880       | 362880       | 362880      
+  10   | 3628800      | 3628800      | 3628800     
+  OK: os três programas computam a mesma função.
+
+########## TRAÇOS DE EXECUÇÃO (n = 4) ##########
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ FITA DA MÁQUINA DE TRAÇOS                                            ║
+║ MONOLÍTICO (C, goto) para n = 4                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+Fita (forma compacta):
+  σ0 ─[T1: n<0 → falso]→ σ1 ─[O1: r:=1 ; O2: i:=1]→ σ2 ─[T2: i>n → falso]→ σ3 ─[O3: r:=r*i ; O4: i:=i+1]→ σ4 ─[T2: i>n → falso]→ σ5 ─[O3: r:=r*i ; O4: i:=i+1]→ σ6 ─[T2: i>n → falso]→ σ7 ─[O3: r:=r*i ; O4: i:=i+1]→ σ8 ─[T2: i>n → falso]→ σ9 ─[O3: r:=r*i ; O4: i:=i+1]→ σ10 ─[T2: i>n → verdadeiro]→ σ11 ─[FIM: retorna 24]→ σ12
+
+Detalhamento dos estados:
+  ────────┬──────┬────────────┬────────────────────────────────┬─────┬─────┬─────
+   passo  │ tipo │ pc         │ ação                           │  n  │  i  │  r  
+  ────────┼──────┼────────────┼────────────────────────────────┼─────┼─────┼─────
+   σ0     │ INI  │ L1         │ INÍCIO                         │ 4   │ ?   │ ?  
+   σ1     │ T    │ L2         │ T1: n<0 → falso                │ 4   │ ?   │ ?  
+   σ2     │ OP   │ L3         │ O1: r:=1 ; O2: i:=1            │ 4   │ 1   │ 1  
+   σ3     │ T    │ L4         │ T2: i>n → falso                │ 4   │ 1   │ 1  
+   σ4     │ OP   │ L3         │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 2   │ 1  
+   σ5     │ T    │ L4         │ T2: i>n → falso                │ 4   │ 2   │ 1  
+   σ6     │ OP   │ L3         │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 3   │ 2  
+   σ7     │ T    │ L4         │ T2: i>n → falso                │ 4   │ 3   │ 2  
+   σ8     │ OP   │ L3         │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 4   │ 6  
+   σ9     │ T    │ L4         │ T2: i>n → falso                │ 4   │ 4   │ 6  
+   σ10    │ OP   │ L3         │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 5   │ 24 
+   σ11    │ T    │ L5         │ T2: i>n → verdadeiro           │ 4   │ 5   │ 24 
+   σ12    │ FIM  │ FIM        │ FIM: retorna 24                │ ?   │ ?   │ 24 
+  ────────┴──────┴────────────┴────────────────────────────────┴─────┴─────┴─────
+  => Execução terminou. Resultado: 24
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ FITA DA MÁQUINA DE TRAÇOS                                            ║
+║ ITERATIVO (C, while) para n = 4                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+Fita (forma compacta):
+  σ0 ─[T1: n<0 → falso]→ σ1 ─[O1: r:=1 ; O2: i:=1]→ σ2 ─[T2': i<=n → verdadeiro]→ σ3 ─[O3: r:=r*i ; O4: i:=i+1]→ σ4 ─[T2': i<=n → verdadeiro]→ σ5 ─[O3: r:=r*i ; O4: i:=i+1]→ σ6 ─[T2': i<=n → verdadeiro]→ σ7 ─[O3: r:=r*i ; O4: i:=i+1]→ σ8 ─[T2': i<=n → verdadeiro]→ σ9 ─[O3: r:=r*i ; O4: i:=i+1]→ σ10 ─[T2': i<=n → falso]→ σ11 ─[FIM: retorna 24]→ σ12
+
+Detalhamento dos estados:
+  ────────┬──────┬────────────┬────────────────────────────────┬─────┬─────┬─────
+   passo  │ tipo │ pc         │ ação                           │  n  │  i  │  r  
+  ────────┼──────┼────────────┼────────────────────────────────┼─────┼─────┼─────
+   σ0     │ INI  │ INI        │ INÍCIO                         │ 4   │ ?   │ ?  
+   σ1     │ T    │ VAL        │ T1: n<0 → falso                │ 4   │ ?   │ ?  
+   σ2     │ OP   │ INIT       │ O1: r:=1 ; O2: i:=1            │ 4   │ 1   │ 1  
+   σ3     │ T    │ CORPO      │ T2': i<=n → verdadeiro         │ 4   │ 1   │ 1  
+   σ4     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 2   │ 1  
+   σ5     │ T    │ CORPO      │ T2': i<=n → verdadeiro         │ 4   │ 2   │ 1  
+   σ6     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 3   │ 2  
+   σ7     │ T    │ CORPO      │ T2': i<=n → verdadeiro         │ 4   │ 3   │ 2  
+   σ8     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 4   │ 6  
+   σ9     │ T    │ CORPO      │ T2': i<=n → verdadeiro         │ 4   │ 4   │ 6  
+   σ10    │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 5   │ 24 
+   σ11    │ T    │ FIM        │ T2': i<=n → falso              │ 4   │ 5   │ 24 
+   σ12    │ FIM  │ FIM        │ FIM: retorna 24                │ ?   │ ?   │ 24 
+  ────────┴──────┴────────────┴────────────────────────────────┴─────┴─────┴─────
+  => Execução terminou. Resultado: 24
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ FITA DA MÁQUINA DE TRAÇOS                                            ║
+║ RECURSIVO (C, pilha) para n = 4                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+Fita (forma compacta):
+  σ0 ─[T1: n<0 → falso]→ σ1 ─[CALL fat_rec(4)]→ σ2 ─[T_base: n==0 → falso]→ σ3 ─[CALL fat_rec(3)]→ σ4 ─[T_base: n==0 → falso]→ σ5 ─[CALL fat_rec(2)]→ σ6 ─[T_base: n==0 → falso]→ σ7 ─[CALL fat_rec(1)]→ σ8 ─[T_base: n==0 → falso]→ σ9 ─[CALL fat_rec(0)]→ σ10 ─[T_base: n==0 → verdadeiro]→ σ11 ─[RET 1]→ σ12 ─[O_rec: 1 * 1 = 1]→ σ13 ─[RET 1]→ σ14 ─[O_rec: 2 * 1 = 2]→ σ15 ─[RET 2]→ σ16 ─[O_rec: 3 * 2 = 6]→ σ17 ─[RET 6]→ σ18 ─[O_rec: 4 * 6 = 24]→ σ19 ─[RET 24]→ σ20 ─[FIM: retorna 24]→ σ21
+
+Detalhamento dos estados:
+  ────────┬──────┬────────────┬────────────────────────────────┬─────┬─────┬─────
+   passo  │ tipo │ pc         │ ação                           │  n  │  i  │  r  
+  ────────┼──────┼────────────┼────────────────────────────────┼─────┼─────┼─────
+   σ0     │ INI  │ INI        │ INÍCIO                         │ 4   │ ?   │ ?  
+   σ1     │ T    │ REC        │ T1: n<0 → falso                │ 4   │ ?   │ ?  
+   σ2     │ CALL │ PUSH(4)    │ CALL fat_rec(4)                │ 4   │ ?   │ ?  
+   σ3     │ T    │ REC        │ T_base: n==0 → falso           │ 4   │ ?   │ ?  
+   σ4     │ CALL │ PUSH(3)    │   CALL fat_rec(3)              │ 3   │ ?   │ ?  
+   σ5     │ T    │ REC        │ T_base: n==0 → falso           │ 3   │ ?   │ ?  
+   σ6     │ CALL │ PUSH(2)    │     CALL fat_rec(2)            │ 2   │ ?   │ ?  
+   σ7     │ T    │ REC        │ T_base: n==0 → falso           │ 2   │ ?   │ ?  
+   σ8     │ CALL │ PUSH(1)    │       CALL fat_rec(1)          │ 1   │ ?   │ ?  
+   σ9     │ T    │ REC        │ T_base: n==0 → falso           │ 1   │ ?   │ ?  
+   σ10    │ CALL │ PUSH(0)    │         CALL fat_rec(0)        │ 0   │ ?   │ ?  
+   σ11    │ T    │ BASE       │ T_base: n==0 → verdadeiro      │ 0   │ ?   │ ?  
+   σ12    │ RET  │ POP→1      │         RET 1                  │ ?   │ ?   │ 1  
+   σ13    │ OP   │ REC        │ O_rec: 1 * 1 = 1               │ 1   │ ?   │ 1  
+   σ14    │ RET  │ POP→1      │       RET 1                    │ ?   │ ?   │ 1  
+   σ15    │ OP   │ REC        │ O_rec: 2 * 1 = 2               │ 2   │ ?   │ 2  
+   σ16    │ RET  │ POP→2      │     RET 2                      │ ?   │ ?   │ 2  
+   σ17    │ OP   │ REC        │ O_rec: 3 * 2 = 6               │ 3   │ ?   │ 6  
+   σ18    │ RET  │ POP→6      │   RET 6                        │ ?   │ ?   │ 6  
+   σ19    │ OP   │ REC        │ O_rec: 4 * 6 = 24              │ 4   │ ?   │ 24 
+   σ20    │ RET  │ POP→24     │ RET 24                         │ ?   │ ?   │ 24 
+   σ21    │ FIM  │ FIM        │ FIM: retorna 24                │ ?   │ ?   │ 24 
+  ────────┴──────┴────────────┴────────────────────────────────┴─────┴─────┴─────
+  => Execução terminou. Resultado: 24
+
+########## CASO DE EQUIVALÊNCIA FORTE ##########
+Comparamos o programa MONOLÍTICO com o ITERATIVO.
+Passos:
+  1) Gerar a fita de cada um.
+  2) NORMALIZAR as fitas (renomear rótulos internos e unificar
+     o teste do laço, já que T2 (i>n) e T2' (i<=n) são duais).
+  3) Comparar passo a passo ação + estado de dados (n, i, r).
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ FITA DA MÁQUINA DE TRAÇOS                                            ║
+║ [NORM] MONOLÍTICO (C, goto) para n = 4                               ║
+╚══════════════════════════════════════════════════════════════════════╝
+Fita (forma compacta):
+  σ0 ─[T1: n<0 → falso]→ σ1 ─[O1: r:=1 ; O2: i:=1]→ σ2 ─[T*: laço → continuar]→ σ3 ─[O3: r:=r*i ; O4: i:=i+1]→ σ4 ─[T*: laço → continuar]→ σ5 ─[O3: r:=r*i ; O4: i:=i+1]→ σ6 ─[T*: laço → continuar]→ σ7 ─[O3: r:=r*i ; O4: i:=i+1]→ σ8 ─[T*: laço → continuar]→ σ9 ─[O3: r:=r*i ; O4: i:=i+1]→ σ10 ─[T*: laço → parar]→ σ11 ─[FIM: retorna 24]→ σ12
+
+Detalhamento dos estados:
+  ────────┬──────┬────────────┬────────────────────────────────┬─────┬─────┬─────
+   passo  │ tipo │ pc         │ ação                           │  n  │  i  │  r  
+  ────────┼──────┼────────────┼────────────────────────────────┼─────┼─────┼─────
+   σ0     │ INI  │ INI        │ INÍCIO                         │ 4   │ ?   │ ?  
+   σ1     │ T    │ VAL        │ T1: n<0 → falso                │ 4   │ ?   │ ?  
+   σ2     │ OP   │ TESTE      │ O1: r:=1 ; O2: i:=1            │ 4   │ 1   │ 1  
+   σ3     │ T    │ CORPO      │ T*: laço → continuar           │ 4   │ 1   │ 1  
+   σ4     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 2   │ 1  
+   σ5     │ T    │ CORPO      │ T*: laço → continuar           │ 4   │ 2   │ 1  
+   σ6     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 3   │ 2  
+   σ7     │ T    │ CORPO      │ T*: laço → continuar           │ 4   │ 3   │ 2  
+   σ8     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 4   │ 6  
+   σ9     │ T    │ CORPO      │ T*: laço → continuar           │ 4   │ 4   │ 6  
+   σ10    │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 5   │ 24 
+   σ11    │ T    │ FIM        │ T*: laço → parar               │ 4   │ 5   │ 24 
+   σ12    │ FIM  │ FIM        │ FIM: retorna 24                │ ?   │ ?   │ 24 
+  ────────┴──────┴────────────┴────────────────────────────────┴─────┴─────┴─────
+  => Execução terminou. Resultado: 24
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ FITA DA MÁQUINA DE TRAÇOS                                            ║
+║ [NORM] ITERATIVO (C, while) para n = 4                               ║
+╚══════════════════════════════════════════════════════════════════════╝
+Fita (forma compacta):
+  σ0 ─[T1: n<0 → falso]→ σ1 ─[O1: r:=1 ; O2: i:=1]→ σ2 ─[T*: laço → continuar]→ σ3 ─[O3: r:=r*i ; O4: i:=i+1]→ σ4 ─[T*: laço → continuar]→ σ5 ─[O3: r:=r*i ; O4: i:=i+1]→ σ6 ─[T*: laço → continuar]→ σ7 ─[O3: r:=r*i ; O4: i:=i+1]→ σ8 ─[T*: laço → continuar]→ σ9 ─[O3: r:=r*i ; O4: i:=i+1]→ σ10 ─[T*: laço → parar]→ σ11 ─[FIM: retorna 24]→ σ12
+
+Detalhamento dos estados:
+  ────────┬──────┬────────────┬────────────────────────────────┬─────┬─────┬─────
+   passo  │ tipo │ pc         │ ação                           │  n  │  i  │  r  
+  ────────┼──────┼────────────┼────────────────────────────────┼─────┼─────┼─────
+   σ0     │ INI  │ INI        │ INÍCIO                         │ 4   │ ?   │ ?  
+   σ1     │ T    │ VAL        │ T1: n<0 → falso                │ 4   │ ?   │ ?  
+   σ2     │ OP   │ INIT       │ O1: r:=1 ; O2: i:=1            │ 4   │ 1   │ 1  
+   σ3     │ T    │ CORPO      │ T*: laço → continuar           │ 4   │ 1   │ 1  
+   σ4     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 2   │ 1  
+   σ5     │ T    │ CORPO      │ T*: laço → continuar           │ 4   │ 2   │ 1  
+   σ6     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 3   │ 2  
+   σ7     │ T    │ CORPO      │ T*: laço → continuar           │ 4   │ 3   │ 2  
+   σ8     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 4   │ 6  
+   σ9     │ T    │ CORPO      │ T*: laço → continuar           │ 4   │ 4   │ 6  
+   σ10    │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 5   │ 24 
+   σ11    │ T    │ FIM        │ T*: laço → parar               │ 4   │ 5   │ 24 
+   σ12    │ FIM  │ FIM        │ FIM: retorna 24                │ ?   │ ?   │ 24 
+  ────────┴──────┴────────────┴────────────────────────────────┴─────┴─────┴─────
+  => Execução terminou. Resultado: 24
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ COMPARAÇÃO DE FITAS                                                  ║
+╚══════════════════════════════════════════════════════════════════════╝
+  Fita A: [NORM] MONOLÍTICO (C, goto) para n = 4
+  Fita B: [NORM] ITERATIVO (C, while) para n = 4
+  [✓] As 13 posições da fita coincidem em ação e estado.
+  Conclusão: programas SÃO fortemente equivalentes.
+
+########## CASO DE NÃO-EQUIVALÊNCIA ##########
+Comparamos o programa ITERATIVO com o ITERATIVO MODIFICADO
+(condição do laço trocada de i<=n para i<n).
+A MT localiza exatamente o passo onde os traços divergem.
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ FITA DA MÁQUINA DE TRAÇOS                                            ║
+║ ITERATIVO (C, while) para n = 4                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+Fita (forma compacta):
+  σ0 ─[T1: n<0 → falso]→ σ1 ─[O1: r:=1 ; O2: i:=1]→ σ2 ─[T2': i<=n → verdadeiro]→ σ3 ─[O3: r:=r*i ; O4: i:=i+1]→ σ4 ─[T2': i<=n → verdadeiro]→ σ5 ─[O3: r:=r*i ; O4: i:=i+1]→ σ6 ─[T2': i<=n → verdadeiro]→ σ7 ─[O3: r:=r*i ; O4: i:=i+1]→ σ8 ─[T2': i<=n → verdadeiro]→ σ9 ─[O3: r:=r*i ; O4: i:=i+1]→ σ10 ─[T2': i<=n → falso]→ σ11 ─[FIM: retorna 24]→ σ12
+
+Detalhamento dos estados:
+  ────────┬──────┬────────────┬────────────────────────────────┬─────┬─────┬─────
+   passo  │ tipo │ pc         │ ação                           │  n  │  i  │  r  
+  ────────┼──────┼────────────┼────────────────────────────────┼─────┼─────┼─────
+   σ0     │ INI  │ INI        │ INÍCIO                         │ 4   │ ?   │ ?  
+   σ1     │ T    │ VAL        │ T1: n<0 → falso                │ 4   │ ?   │ ?  
+   σ2     │ OP   │ INIT       │ O1: r:=1 ; O2: i:=1            │ 4   │ 1   │ 1  
+   σ3     │ T    │ CORPO      │ T2': i<=n → verdadeiro         │ 4   │ 1   │ 1  
+   σ4     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 2   │ 1  
+   σ5     │ T    │ CORPO      │ T2': i<=n → verdadeiro         │ 4   │ 2   │ 1  
+   σ6     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 3   │ 2  
+   σ7     │ T    │ CORPO      │ T2': i<=n → verdadeiro         │ 4   │ 3   │ 2  
+   σ8     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 4   │ 6  
+   σ9     │ T    │ CORPO      │ T2': i<=n → verdadeiro         │ 4   │ 4   │ 6  
+   σ10    │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 5   │ 24 
+   σ11    │ T    │ FIM        │ T2': i<=n → falso              │ 4   │ 5   │ 24 
+   σ12    │ FIM  │ FIM        │ FIM: retorna 24                │ ?   │ ?   │ 24 
+  ────────┴──────┴────────────┴────────────────────────────────┴─────┴─────┴─────
+  => Execução terminou. Resultado: 24
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ FITA DA MÁQUINA DE TRAÇOS                                            ║
+║ ITERATIVO MODIFICADO (C, i<n) para n = 4                             ║
+╚══════════════════════════════════════════════════════════════════════╝
+Fita (forma compacta):
+  σ0 ─[T1: n<0 → falso]→ σ1 ─[O1: r:=1 ; O2: i:=1]→ σ2 ─[T2'': i<n → verdadeiro]→ σ3 ─[O3: r:=r*i ; O4: i:=i+1]→ σ4 ─[T2'': i<n → verdadeiro]→ σ5 ─[O3: r:=r*i ; O4: i:=i+1]→ σ6 ─[T2'': i<n → verdadeiro]→ σ7 ─[O3: r:=r*i ; O4: i:=i+1]→ σ8 ─[T2'': i<n → falso]→ σ9 ─[FIM: retorna 6]→ σ10
+
+Detalhamento dos estados:
+  ────────┬──────┬────────────┬────────────────────────────────┬─────┬─────┬─────
+   passo  │ tipo │ pc         │ ação                           │  n  │  i  │  r  
+  ────────┼──────┼────────────┼────────────────────────────────┼─────┼─────┼─────
+   σ0     │ INI  │ INI        │ INÍCIO                         │ 4   │ ?   │ ?  
+   σ1     │ T    │ VAL        │ T1: n<0 → falso                │ 4   │ ?   │ ?  
+   σ2     │ OP   │ INIT       │ O1: r:=1 ; O2: i:=1            │ 4   │ 1   │ 1  
+   σ3     │ T    │ CORPO      │ T2'': i<n → verdadeiro         │ 4   │ 1   │ 1  
+   σ4     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 2   │ 1  
+   σ5     │ T    │ CORPO      │ T2'': i<n → verdadeiro         │ 4   │ 2   │ 1  
+   σ6     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 3   │ 2  
+   σ7     │ T    │ CORPO      │ T2'': i<n → verdadeiro         │ 4   │ 3   │ 2  
+   σ8     │ OP   │ TESTE      │ O3: r:=r*i ; O4: i:=i+1        │ 4   │ 4   │ 6  
+   σ9     │ T    │ FIM        │ T2'': i<n → falso              │ 4   │ 4   │ 6  
+   σ10    │ FIM  │ FIM        │ FIM: retorna 6                 │ ?   │ ?   │ 6  
+  ────────┴──────┴────────────┴────────────────────────────────┴─────┴─────┴─────
+  => Execução terminou. Resultado: 6
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ COMPARAÇÃO DE FITAS                                                  ║
+╚══════════════════════════════════════════════════════════════════════╝
+  Fita A: ITERATIVO (C, while) para n = 4
+  Fita B: ITERATIVO MODIFICADO (C, i<n) para n = 4
+  [×] Tamanhos DIFEREM: A tem 13 passos, B tem 11 passos.
+  [×] Primeira divergência no passo σ3:
+        A: ação='T2': i<=n → verdadeiro' estado=(n=4,i=1,r=1)
+        B: ação='T2'': i<n → verdadeiro' estado=(n=4,i=1,r=1)
+  Conclusão: programas NÃO são fortemente equivalentes.
+
+  Função computada: iterativo(4) = 24 ; modificado(4) = 6
+  Também diferem na função computada — não-equivalência reforçada.
+
+########## TRATAMENTO DE ENTRADA INVÁLIDA ##########
+Para n < 0, todas as três implementações abortam com
+mensagem 'ERRO: n deve ser não-negativo' e status != 0.
+(Comportamento verificado; não re-executado aqui para não
+ encerrar o programa principal antes do fim da demonstração.)
+
+═══════════════════════════════════════════════════════════════════════
+ Fim da demonstração.
+═══════════════════════════════════════════════════════════════════════
