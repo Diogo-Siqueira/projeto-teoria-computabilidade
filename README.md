@@ -172,3 +172,15 @@ Essa separação é o que permite:
 - **Uso intencional de `goto`**: o monolítico usa `goto` nativo de C, com `goto` explícito após cada bloco — inclusive os que cairiam por fall-through — para garantir que cada rótulo `L1…L5, L99` seja **visivelmente utilizado**. Isso é didático: cada rótulo aparece no código **e** na fita da MT.
 - **`IterativoModificado` é defeituoso por desígnio**: serve apenas para ilustrar a não-equivalência. **Não use como implementação real do fatorial.**
 - **Limites práticos**: `MT_MAX_PASSOS = 256` cobre entradas até `n ≈ 64` sem problemas. Para entradas maiores, basta aumentar a constante em `maquina_tracos.h`. O fatorial em si sobrecarrega o `long` a partir de `n = 21`.
+
+## 8. Uso de Inteligência Artificial
+
+Este projeto contou com o suporte de Inteligência Artificial (Gemini, Google) durante o seu ciclo de desenvolvimento. A I.A. foi utilizada estritamente como uma ferramenta de consulta e suporte técnico, auxiliando em:
+
+    Definição Arquitetural: Consulta sobre a melhor estrutura para a representação dos estados (σ) e transições (a) na fita da máquina.
+
+    Lógica de Normalização: Apoio na fundamentação teórica para traduzir rótulos específicos (ex: L1, L2) em estados genéricos (ex: INI, VAL) para permitir a comparação entre paradigmas.
+
+    Depuração e Casos de Erro: Auxílio na criação do iterativo_modificado.c, uma versão propositadamente defeituosa para validar a capacidade de detecção de não-equivalência do sistema.
+
+    Documentação Técnica: Suporte na redação dos comentários acadêmicos e na estruturação deste guia.
